@@ -140,7 +140,7 @@ body {
 .grao { width: 100%; height: 100%; background-size: 160px 160px; }
 
 .role {
-  /* nasce na mesma margem em que o texto da segunda tela vai chegar */
+  /* na margem, não no centro: ali a calça branca da foto engole o texto */
   position: absolute; left: max(var(--margem), (100% - var(--coluna)) / 2);
   bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(22px, 2.2vw + 2.6vh, 72px));
   color: var(--branco);
@@ -188,12 +188,15 @@ body {
   width: min(100% - var(--margem) * 2, var(--coluna));
   margin: 0 auto;
   padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(28px, 4vw, 48px));
+  text-align: center;   /* tudo no eixo da logo */
 }
+.reverb > p.mono { padding-left: .14em; }   /* desconta o espaço depois da última letra: centro de verdade */
 html:not(.js) .reverb { padding-top: calc(var(--teto) + var(--respiro)); }
 html:not(.js) .show, html:not(.js) .cena { display: none; }
 
 h1 {
   margin-top: clamp(22px, 2vw + 14px, 40px);
+  padding-right: .03em;
   font-family: var(--f-display);
   font-weight: 900;
   font-stretch: 125%;
@@ -213,13 +216,11 @@ h1 {
 .pontos .pula:nth-child(3) { animation-delay: .3s; }
 @keyframes pula { 0%, 44%, 100% { transform: none } 22% { transform: translateY(-.26em) } }
 
-/* no celular encosta na margem; conforme a tela abre, desliza até o eixo da logo */
-.miolo { margin-left: clamp(0px, (100vw - 860px) * 2, 50%); }
-
-.frase { margin-top: clamp(32px, 3vw + 20px, 64px); max-width: 26em; }
+.frase { max-width: 26em; margin: clamp(32px, 3vw + 20px, 64px) auto 0; }
+@media (max-width: 619px) { .frase { text-wrap: balance; } }
 
 /* o que a pessoa faz aqui: entra no grupo ou deixa o e-mail */
-.acoes { max-width: 504px; margin-top: clamp(56px, 3vw + 40px, 84px); }
+.acoes { max-width: 504px; margin: clamp(56px, 3vw + 40px, 84px) auto 0; }
 
 h2 {
   margin-bottom: 27px;
@@ -250,7 +251,7 @@ h2 {
 }
 
 /* formulário */
-form { margin-top: 28px; }
+form { margin-top: 28px; text-align: left; }   /* o campo se lê da esquerda */
 .fila { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px 14px; }
 .campo { position: relative; flex: 999 1 250px; min-width: 0; padding-top: 38px; }
 .campo label {
@@ -305,12 +306,23 @@ button:disabled { opacity: .4; cursor: default; }
 
 .recado { min-height: 1.6em; margin-top: 18px; color: var(--branco); outline: 0; }
 form.fechou .fila { display: none; }
+form.fechou { display: grid; place-items: center; text-align: center; }
 form.fechou .recado { margin-top: 0; }
 
 /* rodapé. os links clareiam e a linha cresce da esquerda pra direita */
-footer { display: flex; flex-wrap: wrap; column-gap: .75em; margin-top: clamp(32px, 2vw + 14px, 42px); }
+footer, .par { display: flex; justify-content: center; }
+footer { margin-top: clamp(32px, 2vw + 14px, 42px); padding-left: .14em; }
 footer.mono { line-height: 40px; }   /* altura de dedo */
 footer span { white-space: nowrap; }
+footer i { font-style: normal; letter-spacing: 0; margin: 0 .89em 0 .75em; }
+@media (max-width: 619px) {
+  footer { flex-direction: column; align-items: center; }
+  footer > i { display: none; }
+}
+@media (max-width: 371px) {
+  .par + i + .par { flex-direction: column; align-items: center; }
+  .par + i + .par i { display: none; }
+}
 .fio {
   position: relative; display: inline-block;
   color: inherit; text-decoration: none; outline: 0; cursor: pointer;
@@ -390,7 +402,7 @@ footer span { white-space: nowrap; }
   <h1 aria-label="o primeiro drop está vindo..."><span class="titulo">o&nbsp;primeiro drop está <span class="vindo">vindo<span class="pontos"><i>.</i><i>.</i><i>.</i></span></span></span></h1>
 
   <div class="miolo">
-    <p class="frase">A gente não faz roupa sobre a cena, faz de dentro dela. Viemos pra fazer durar cada noite que já rolou e deixar melhor todas que ainda vão acontecer</p>
+    <p class="frase">A gente não faz roupa sobre a cena, faz de dentro dela. O som para, o reverb fica.</p>
 
     <div class="acoes">
     <h2>Seja o primeiro a ser avisado</h2>
@@ -415,9 +427,9 @@ footer span { white-space: nowrap; }
   </div>
 
   <footer class="mono">
-    <span>sala ·</span> <span>são paulo ·</span>
-    <span><a class="fio" href="https://www.instagram.com/sala__studios" target="_blank" rel="noopener">@sala__studios</a> ·</span>
-    <span><a class="fio" id="nao-clica">não clica aqui</a></span>
+    <span class="par"><span>sala</span><i aria-hidden="true">·</i><span>são paulo</span></span>
+    <i aria-hidden="true">·</i>
+    <span class="par"><a class="fio" href="https://www.instagram.com/sala__studios" target="_blank" rel="noopener">@sala__studios</a><i aria-hidden="true">·</i><a class="fio" id="nao-clica">não clica aqui</a></span>
   </footer>
 </main>
 
